@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>FinancialUpSchool | Финансовая грамотность для подростков</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FFFFFF;
+            color: #111111;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3 {
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        h1 { font-size: 3.2rem; line-height: 1.2; margin-bottom: 1rem; }
+        h2 { font-size: 2rem; margin-bottom: 1.5rem; letter-spacing: -0.01em; }
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .navbar {
+            padding: 20px 0;
+            border-bottom: 1px solid #eaeaea;
+            background: rgba(255,255,255,0.96);
+            backdrop-filter: blur(4px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .nav-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .logo {
+            font-weight: 800;
+            font-size: 1.6rem;
+            background: linear-gradient(135deg, #1E2A3A, #2C553E);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #1f1f1f;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover { color: #2c7a4d; }
+        .btn-outline {
+            border: 1px solid #111;
+            padding: 8px 20px;
+            border-radius: 40px;
+            background: transparent;
+            font-weight: 500;
+            cursor: default;
+        }
+
+        .hero {
+            padding: 70px 0 80px;
+        }
+        .hero-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 3rem;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        .hero-content { max-width: 800px; margin: 0 auto; }
+        .hero-badge {
+            background: #f0f2f5;
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+        }
+        .btn-primary {
+            background-color: #1a2c3e;
+            color: white;
+            padding: 12px 28px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 500;
+            display: inline-block;
+            transition: 0.2s;
+            border: none;
+        }
+        .btn-primary:hover {
+            background-color: #2c4b6e;
+            transform: translateY(-2px);
+        }
+        .btn-secondary {
+            background: transparent;
+            border: 1px solid #cdd1d9;
+            padding: 10px 24px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+        .btn-secondary:hover { border-color: #111; background: #f9f9f9; }
+
+        /* модули */
+        .module-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        .module-card {
+            border-radius: 32px;
+            background: #ffffff;
+            border: 1px solid #eceef2;
+            overflow: hidden;
+            transition: all 0.2s;
+        }
+        .module-header {
+            padding: 1.4rem 1.8rem;
+            background: #fafcff;
+            border-bottom: 1px solid #eef2f5;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+        .module-header i { transition: transform 0.2s; color: #2c7a4d; }
+        .module-card.active .module-header i { transform: rotate(180deg); }
+        .module-content {
+            padding: 0 1.8rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.45s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+        .module-card.active .module-content {
+            padding: 1.8rem;
+            max-height: 2800px;
+        }
+        .lesson-block {
+            margin-bottom: 1.8rem;
+            border-left: 3px solid #dce5e8;
+            padding-left: 1.2rem;
+        }
+        .lesson-title {
+            font-weight: 700;
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.2rem;
+            margin: 1.5rem 0;
+        }
+        .insight-card {
+            background: #f8f9fc;
+            border-radius: 24px;
+            padding: 1.2rem;
+        }
+        .glossary-wrapper {
+            display: flex;
+            justify-content: center;
+            margin: 2rem 0;
+        }
+        .glossary-scroll {
+            background: #fafbfd;
+            border-radius: 32px;
+            padding: 1.8rem;
+            border: 1px solid #eef2f8;
+            width: 100%;
+            max-width: 1100px;
+        }
+        .glossary-flex {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.9rem;
+            margin-top: 1rem;
+        }
+        .gloss-item {
+            background: white;
+            border-radius: 60px;
+            padding: 8px 20px;
+            font-size: 0.85rem;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+            border: 1px solid #e4e9f0;
+        }
+        .gloss-item strong { color: #1e3a4d; }
+        .survey-center {
+            display: flex;
+            justify-content: center;
+            margin: 2rem 0;
+        }
+        .survey-card {
+            background: linear-gradient(135deg, #f5f7fc, #ffffff);
+            border-radius: 40px;
+            padding: 2rem;
+            text-align: center;
+            max-width: 700px;
+            width: 100%;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 12px 24px -12px rgba(0,0,0,0.05);
+        }
+        .contact-row {
+            display: flex;
+            justify-content: center;
+            gap: 1.8rem;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+        }
+        .contact-btn {
+            background: #1f2f3c;
+            border-radius: 100px;
+            padding: 12px 28px;
+            color: white;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+        .contact-btn.telegram { background: #2a3e52; }
+        .contact-btn.email { background: #2c553e; }
+        .contact-btn:hover { transform: translateY(-3px); filter: brightness(1.05); }
+        .author-note {
+            background: #eef3f0;
+            border-radius: 24px;
+            padding: 1rem 1.5rem;
+            text-align: center;
+            margin: 1rem 0;
+            font-weight: 500;
+        }
+        .footer {
+            background: #fafafc;
+            border-top: 1px solid #eaeaea;
+            padding: 2rem 0;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #5a5a5a;
+            margin-top: 3rem;
+        }
+        @media (max-width: 720px) {
+            h1 { font-size: 2rem; }
+            .nav-links { display: none; }
+            .module-header { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar">
+    <div class="container nav-inner">
+        <div class="logo">FinancialUpSchool</div>
+        <ul class="nav-links">
+            <li><a href="#modules">Курс</a></li>
+            <li><a href="#glossary">Словарь</a></li>
+            <li><a href="#enroll">Обучение</a></li>
+        </ul>
+        <div class="btn-outline">Твелин Г.К.</div>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="container hero-grid">
+        <div class="hero-content">
+            <div class="hero-badge">🔥 индивидуальный проект — 2026</div>
+            <h1>Финансовая грамотность для подростков:<br>от карманных денег до первого бюджета</h1>
+            <p style="font-size: 1.1rem; color: #2c3e40; margin: 1.2rem 0;">5 модулей, 20+ уроков, финансовый словарь, кейсы безопасности и первые инвестиции. Стань финансово независимым уже сегодня.</p>
+            <div class="author-note">
+                <i class="fas fa-user-graduate"></i> <strong>Твелин Глеб Константинович</strong> — автор курса, суворовец 10 «Г» класса. Я лично помогу каждому ученику разобраться в финансах и научу управлять деньгами.
+            </div>
+            <a href="#enroll" class="btn-primary">🚀 Записаться на курс</a>
+            <a href="#modules" class="btn-secondary" style="margin-left: 0.8rem;">📖 Программа</a>
+        </div>
+    </div>
+</section>
+
+<div class="container" id="modules">
+    <h2>📚 Все модули курса (нажми, чтобы открыть)</h2>
+    <div class="module-grid">
+        <!-- МОДУЛЬ 1 -->
+        <div class="module-card active">
+            <div class="module-header"><span>📀 Модуль 1 — Финансовая азбука: Откуда берутся деньги и куда уходят?</span> <i class="fas fa-chevron-down"></i></div>
+            <div class="module-content">
+                <p><strong>Цель:</strong> понять ценность денег, научиться фиксировать доходы/расходы, отличать потребности от желаний.</p>
+                <div class="lesson-block"><div class="lesson-title"><i class="fas fa-coins"></i> Урок 1. Деньги: наличные и цифровые</div> Деньги — универсальный инструмент обмена. Эволюция: бартер → монеты → банкноты → безналичные (цифровые рубли на карте).</div>
+                <div class="lesson-block"><div class="lesson-title"><i class="fas fa-hand-holding-usd"></i> Урок 2. Откуда берутся мои деньги?</div> Карманные деньги — первый финансовый опыт. Подработка: выгул собак, фриланс, помощь в семейном бизнесе — меняем время на деньги.</div>
+                <div class="lesson-block"><div class="lesson-title"><i class="fas fa-chart-line"></i> Урок 3. Доходы и расходы. «Деньги на мороженое» и «деньги на мечту»</div> Доходы = карманные, подарки, подработка. Расходы = текущие траты (кафе, проезд). «Мороженое» — быстрые радости, «мечта» — крупная цель.</div>
+                <div class="lesson-block"><div class="lesson-title"><i class="fas fa-balance-scale"></i> Урок 4. Потребности vs Желания. Правило 24 часов</div> Потребность: еда, одежда, проезд. Желание: новый айфон, второй сникерс. Правило 24h — отложи покупку на сутки, импульс угаснет.</div>
+                <div class="insight-card"><i class="fas fa-tasks"></i> <strong>🔥 Практика модуля 1:</strong> «Стартовый аудит» — записывай все траты 3 дня. Примени «правило 24 часа» к спонтанному хочу. Создай список потребностей и желаний на месяц.</div>
+                <p class="author-note" style="margin-top: 1rem;"><i class="fas fa-comment-dots"></i> Глеб Твелин: «Этот модуль — база, с которой начинается путь к финансовой свободе. Все термины я объясняю простым языком, без занудства».</p>
+            </div>
+        </div>
+
+        <!-- МОДУЛЬ 2 -->
+        <div class="module-card">
+            <div class="module-header"><span>📊 Модуль 2 — Мой первый бюджет: планирую, коплю, достигаю</span> <i class="fas fa-chevron-down"></i></div>
+            <div class="module-content">
+                <p><strong>Цель:</strong> создать личный бюджет, освоить систему конвертов, ставить цели по SMART.</p>
+                <div class="lesson-block"><div class="lesson-title"><i class="fas fa-calculator"></i> Урок 1. Что такое бюджет</div> План доходов/расходов. Пример: поход в кино (билет 500₽ + попкорн 400₽ + такси 600₽) — находим баланс.</div>
+                <div class="lesson-block"><div class="lesson-title"><i class="fas fa-table"></i> Урок 2. Создаем бюджет: формула и инструменты</div> «Доходы – Расходы = Сбережения». Приложения: CoinKeeper, Monefy, Google Sheets (шаблоны).</div>
+                <div class="lesson-block"><div class="lesson-title"><i class="fas fa-envelope"></i> Урок 3. Система конвертов (цифровая версия)</div> Категории: повседневное (1500₽), развлечения (600₽), мечта (800₽), непредвиденное (100₽). Распределяй деньги сразу после получения.</div>
+                <div class="lesson-block"><div class="lesson-title"><i class="fas fa-bullseye"></i> Урок 4. SMART-цели</div> Цель: «Накопить 15 000₽ на гитару за 5 месяцев». Конкретно, измеримо, достижимо, значимо, ограничено по времени.</div>
+                <div class="insight-card"><i class="fas fa-pen-fancy"></i> <strong>📌 Задание:</strong> установи приложение, заполни бюджет на месяц, сформулируй свою SMART-цель, создай цифровые конверты в банке.</div>
+                <p class="author-note" style="margin-top: 1rem;"><i class="fas fa-lightbulb"></i> Автор курса, Твелин Глеб, лично проверяет выполненные задания и дает обратную связь каждому ученику.</p>
+            </div>
+        </div>
+
+        <!-- МОДУЛЬ 3 -->
+        <div class="module-card">
+            <div class="module-header"><span>🚀 Модуль 3 — Сбережения и первые инвестиции: заставь деньги работать</span> <i class="fas fa-chevron-down"></i></div>
+            <div class="module-content">
+                <p><strong>Цель:</strong> освоить сложный процент, банковские карты, вклады, акции, облигации и ETF.</p>
+                <div class="lesson-block"><div class="lesson-title"><i class="fas fa-chart-simple"></i> Урок 1. Инфляция и сложный процент</div> Инфляция «съедает» деньги. Сложный процент — снежный ком. 1000₽ под 10% годовых через 5 лет → 1610₽.</div>
+                <div class="lesson-block"><div class="lesson-title"><i class="fas fa-credit-card"></i> Урок 2. Банковская карта — главный инструмент</div> Дебетовая (свои деньги) vs кредитная (деньги банка). Кэшбэк 1-5%, процент на остаток, бесплатное обслуживание.</div>
+                <div class="lesson-block"><div class="lesson-title"><i class="fas fa-building-columns"></i> Урок 3. Вклад для несовершеннолетних</div> Депозит — деньги в долг банку. Капитализация процентов, срок. Открыть с 14 лет с согласия родителей.</div>
+                <div class="lesson-block"><div class="lesson-title"><i class="fas fa-chart-line"></i> Урок 4. Инвестиции: акции, облигации, ETF</div> Акции = доля в компании (дивиденды). Облигации = долговая расписка (купон). ETF — корзина ценных бумаг. Начать можно с 1000 руб.</div>
+                <div class="grid-3">
+                    <div class="insight-card"><i class="fas fa-calculator"></i> <strong>Калькулятор мечты:</strong> зайди на calcus.ru, введи 5000₽ + 1000₽/мес на 5 лет под 10% — смотри на магию сложного %.</div>
+                    <div class="insight-card"><i class="fas fa-chart-pie"></i> <strong>Сравни карты:</strong> Т-Банк, Сбер — обслуживание, кэшбэк, процент на остаток. Сделай выбор.</div>
+                    <div class="insight-card"><i class="fas fa-chart-column"></i> <strong>Симуляция акций:</strong> выбери 3 компании (Яндекс, Ozon, Apple), следи за новостями месяц.</div>
+                </div>
+                <p class="author-note"><i class="fas fa-chalkboard-user"></i> Глеб Твелин уже помог десяткам школьников разобраться в инвестициях. Напиши — расскажу, с чего начать!</p>
+            </div>
+        </div>
+
+        <!-- МОДУЛЬ 4 (безопасность) -->
+        <div class="module-card">
+            <div class="module-header"><span>🔒 Модуль 4 — Финансовая безопасность: защити деньги от мошенников</span> <i class="fas fa-chevron-down"></i></div>
+            <div class="module-content">
+                <p><strong>Цель:</strong> выработать цифровую гигиену, распознавать фишинг и социальную инженерию.</p>
+                <div class="lesson-block"><div class="lesson-title"><i class="fas fa-key"></i> Урок 1. Данные карты = цифровой пароль</div> Никогда не сообщай CVV/CVC (3 цифры на обороте), ПИН-код, коды из SMS. Сотрудник банка НЕ спрашивает код подтверждения.</div>
+                <div class="lesson-block"><div class="lesson-title"><i class="fas fa-fish"></i> Урок 2. Фишинг и мошеннические сайты</div> Поддельные сайты с адресами sberbank-secure.ru. Проверяй замок 🔒 и домен. Не переходи по ссылкам из подозрительных писем.</div>
+                <div class="lesson-block"><div class="lesson-title"><i class="fas fa-phone-slash"></i> Урок 3. Социальная инженерия: фразы-триггеры</div> «Ваша карта заблокирована, назовите код», «родственник в беде — переведи деньги», «вы выиграли айфон, оплатите доставку» — положи трубку.</div>
+                <div class="lesson-block"><div class="lesson-title"><i class="fas fa-handcuffs"></i> Урок 4. Кредиты, долговая яма и микрозаймы</div> Микрозаймы (МФО) до 800% годовых — долг растёт взрывными темпами. Кредитная история формируется с 14 лет (долги по ЖКХ, налоги, штрафы).</div>
+                <div class="insight-card"><i class="fas fa-shield-heart"></i> <strong>Кейс-турнир:</strong> Отработай алгоритм «Положи трубку → перезвони в банк сам».</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- РАСШИРЕННЫЙ СЛОВАРЬ ЮНОГО ФИНАНСИСТА (по центру) -->
+<div id="glossary" class="container glossary-wrapper">
+    <div class="glossary-scroll">
+        <h2 style="margin-bottom: 0.5rem; text-align: center;">📖 Словарь юного финансиста</h2>
+        <p style="text-align: center; margin-bottom: 1rem;">30+ терминов — всё, что нужно знать о деньгах, банках и безопасности</p>
+        <div class="glossary-flex">
+            <span class="gloss-item"><strong>Бюджет</strong> — план доходов/расходов на месяц</span>
+            <span class="gloss-item"><strong>Личные финансы</strong> — все твои деньги (наличные + карта)</span>
+            <span class="gloss-item"><strong>Семейный бюджет</strong> — общий план семьи (зарплаты, ЖКХ, кредиты)</span>
+            <span class="gloss-item"><strong>Сбережения</strong> — часть денег, отложенная на будущее</span>
+            <span class="gloss-item"><strong>Инфляция</strong> — обесценивание денег (рост цен)</span>
+            <span class="gloss-item"><strong>Банковская карта</strong> — доступ к счету (дебетовая/кредитная)</span>
+            <span class="gloss-item"><strong>CVV/CVC-код</strong> — 3 цифры на обороте, секретный ключ</span>
+            <span class="gloss-item"><strong>PIN-код</strong> — пароль от карты, нельзя никому говорить</span>
+            <span class="gloss-item"><strong>Фишинг</strong> — поддельный сайт-ловушка</span>
+            <span class="gloss-item"><strong>Социальная инженерия</strong> — манипуляция людьми для кражи данных</span>
+            <span class="gloss-item"><strong>Кэшбэк</strong> — возврат % от покупок (1–10%)</span>
+            <span class="gloss-item"><strong>Сложный процент</strong> — начисление процента на проценты</span>
+            <span class="gloss-item"><strong>Инвестиции</strong> — вложение денег для получения дохода</span>
+            <span class="gloss-item"><strong>Акция</strong> — доля (кусочек) компании</span>
+            <span class="gloss-item"><strong>Облигация</strong> — долговая расписка (компании/государства)</span>
+            <span class="gloss-item"><strong>ETF</strong> — корзина акций/облигаций на бирже</span>
+            <span class="gloss-item"><strong>Дивиденды</strong> — часть прибыли по акциям</span>
+            <span class="gloss-item"><strong>Купон</strong> — регулярный процент по облигации</span>
+            <span class="gloss-item"><strong>Брокер</strong> — посредник для покупки ценных бумаг</span>
+            <span class="gloss-item"><strong>Депозит (вклад)</strong> — банковский счёт с процентами</span>
+            <span class="gloss-item"><strong>Капитализация</strong> — прибавление % к сумме вклада</span>
+            <span class="gloss-item"><strong>Кредит</strong> — деньги банка под проценты</span>
+            <span class="gloss-item"><strong>Микрозайм</strong> — заём под 300-800% годовых (ловушка)</span>
+            <span class="gloss-item"><strong>Кредитная история</strong> — досье о долгах человека</span>
+            <span class="gloss-item"><strong>Доходы</strong> — поступления (карманные, подработка)</span>
+            <span class="gloss-item"><strong>Расходы</strong> — траты (еда, проезд, кафе)</span>
+            <span class="gloss-item"><strong>Потребность</strong> — жизненно необходимое</span>
+            <span class="gloss-item"><strong>Желание</strong> — что хочется, но без чего можно жить</span>
+            <span class="gloss-item"><strong>SMART-цель</strong> — конкретная, измеримая, достижимая цель</span>
+            <span class="gloss-item"><strong>Диверсификация</strong> — разделение денег на разные активы</span>
+            <span class="gloss-item"><strong>Волатильность</strong> — колебания цены актива</span>
+            <span class="gloss-item"><strong>Горизонт инвестирования</strong> — срок, на который вкладывают деньги</span>
+        </div>
+    </div>
+</div>
+
+<!-- ПЕРЕХОД НА ОБУЧЕНИЕ (ТЕЛЕГРАМ / ПОЧТА) -->
+<div id="enroll" class="container survey-center">
+    <div class="survey-card">
+        <i class="fas fa-rocket" style="font-size: 2.5rem; color:#1e3a4d;"></i>
+        <h3 style="margin: 0.8rem 0;">🚀 Хочешь пройти полный курс?</h3>
+        <p style="max-width: 480px; margin: 0 auto 1rem;">Напиши мне — я отправлю доступ ко всем модулям, шаблонам и чек-листам. Обучение бесплатное для участников проекта.</p>
+        <div class="author-note" style="background: #e4ece7; margin: 1rem 0;">
+            <i class="fas fa-user-check"></i> <strong>Твелин Глеб Константинович</strong> — автор и преподаватель курса. Я лично отвечу на все вопросы и помогу освоить материал.
+        </div>
+        <div class="contact-row">
+            <a href="https://t.me/tvelingram" target="_blank" class="contact-btn telegram"><i class="fab fa-telegram-plane"></i> @tvelingram</a>
+            <a href="mailto:tv3lingram@yandex.ru" class="contact-btn email"><i class="fas fa-envelope"></i> tv3lingram@yandex.ru</a>
+        </div>
+        <p style="margin-top: 1rem; font-size: 0.75rem;">✨ Напиши «Хочу на курс» — и я добавлю тебя в закрытый канал с материалами.</p>
+    </div>
+</div>
+
+<!-- ОПРОС ПО ЦЕНТРУ -->
+<div class="container survey-center">
+    <div class="survey-card">
+        <i class="fas fa-clipboard-list" style="font-size: 2.2rem; color:#2c553e;"></i>
+        <h3 style="margin: 1rem 0;">📊 Опрос для проекта</h3>
+        <p>Помоги сделать курс лучше — пройди анонимный опрос (2 минуты). Результаты помогут в исследовании финансовой грамотности.</p>
+        <a href="https://forms.yandex.ru/u/68e512e584227c43927fee5d" target="_blank" class="btn-primary" style="margin-top: 1.2rem; display: inline-block;">🔗 Перейти к опросу →</a>
+    </div>
+</div>
+
+<!-- блок с важной информацией о проекте -->
+<div class="container" style="margin: 2rem auto;">
+    <div class="grid-3">
+        <div class="insight-card"><i class="fas fa-graduation-cap"></i> <strong>Актуальность</strong><br>Подростки активны в цифровой среде, но 76% никогда не вели бюджет. Курс решает проблему практического пробела в знаниях.</div>
+        <div class="insight-card"><i class="fas fa-flag-checkered"></i> <strong>Результат проекта</strong><br>Прототип 4 модулей, глоссарий, интерактивные задания, демо-лендинг и стратегия продвижения. Индивидуальный проект защищён.</div>
+        <div class="insight-card"><i class="fas fa-chalkboard-user"></i> <strong>Методы исследования</strong><br>Анализ конкурентов, опрос подростков, интервью с учителем экономики и создание MVP курса.</div>
+    </div>
+</div>
+
+<footer class="footer">
+    <div class="container">
+        <p>🏆 Индивидуальный проект — Твелин Глеб Константинович, суворовец 10 «Г» класса<br>Пермское Суворовское Военное училище, 2026, пгт. Звёздный | FinancialUpSchool</p>
+        <p style="margin-top: 6px;">⭐ Разработка и запуск онлайн-курса «Финансовая грамотность для подростков: от карманных денег до первого бюджета»</p>
+        <p style="margin-top: 8px;"><i class="fas fa-heart" style="color:#2c7a4d;"></i> Главная задача — научить школьников уверенно управлять своими деньгами и не бояться финансовых тем.</p>
+    </div>
+</footer>
+
+<script>
+    document.querySelectorAll('.module-card').forEach(card => {
+        const header = card.querySelector('.module-header');
+        header.addEventListener('click', () => {
+            const isActive = card.classList.contains('active');
+            if (!isActive) {
+                document.querySelectorAll('.module-card').forEach(c => c.classList.remove('active'));
+                card.classList.add('active');
+            } else {
+                card.classList.remove('active');
+            }
+        });
+    });
+</script>
+</body>
+</html>
